@@ -1,15 +1,22 @@
 import { Router } from 'express';
 import { runPipeline } from '../engine/pipeline.js';
+import { isMeaningfulProblem } from '../engine/thinkingEngine.js';
 
 export const analyzeRoute = Router();
 
 analyzeRoute.post('/analyze', async (req, res) => {
-  const { problem, domain } = req.body;
+  const { problem, domain } = req.body || {};
 
   // Validate input
-  if (!problem || typeof problem !== 'string' || problem.trim().length < 20) {
+  if (!isMeaningfulProblem(problem)) {
     return res.status(400).json({
-      error: 'Problem statement must be at least 20 characters.',
+      error: 'Problem statement must be at least 20 characters and describe a concrete issue.',
+    });
+  }
+
+  if (problem.length > 12000) {
+    return res.status(400).json({
+      error: 'Problem statement is too long. Please keep it under 12,000 characters.',
     });
   }
 

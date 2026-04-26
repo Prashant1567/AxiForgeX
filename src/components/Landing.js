@@ -8,7 +8,7 @@ export function renderLanding(app) {
       </div>
       <h1>Think Deeper.<br><span class="text-gradient">Act Sharper.</span></h1>
       <p class="landing-sub">
-        Analyze any problem through 7 structured thinking models and 6 expert lenses. 
+        Analyze any problem through structured thinking models and 6 expert lenses. 
         Get actionable strategy — not generic advice.
       </p>
       <button class="btn btn-primary" id="cta-analyze">
@@ -17,7 +17,7 @@ export function renderLanding(app) {
       <div class="landing-features">
         <div class="glass-card landing-feature animate-fade-in-up delay-1">
           <div class="landing-feature-icon">🔬</div>
-          <h3>7 Thinking Models</h3>
+          <h3>Thinking Models</h3>
           <p>First principles, systems, inversion, and more</p>
         </div>
         <div class="glass-card landing-feature animate-fade-in-up delay-2">

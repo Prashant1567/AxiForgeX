@@ -7,6 +7,8 @@ export const STAGES = [
   { id: 'probabilistic', name: 'Probabilistic Thinking', lens: 'Daniel Kahneman', icon: '📊', color: 'purple' },
   { id: 'secondOrder', name: 'Second-Order Effects', lens: 'Nassim Taleb', icon: '🌊', color: 'rose' },
   { id: 'antifragility', name: 'Antifragility Review', lens: 'Nassim Taleb', icon: '🛡️', color: 'amber' },
+  { id: 'learningOrg', name: 'Learning Organization', lens: 'Peter Senge', icon: '🔁', color: 'emerald' },
+  { id: 'multidisciplinary', name: 'Mental Models', lens: 'Munger + Senge', icon: '🧩', color: 'purple' },
   { id: 'synthesis', name: 'Strategy Synthesis', lens: 'Peter Senge', icon: '⚡', color: 'blue' },
 ];
 

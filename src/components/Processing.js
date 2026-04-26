@@ -82,6 +82,10 @@ async function startAnalysis(problem, domain) {
       }
     });
 
+    if (!Object.keys(results).length) {
+      throw new Error('Analysis did not return any completed stages. Please try again.');
+    }
+
     // Store results and navigate
     sessionStorage.setItem('thinker_results', JSON.stringify(results));
     setTimeout(() => navigate('/results'), 800);

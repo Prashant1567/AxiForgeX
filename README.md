@@ -1,29 +1,36 @@
-# Thinking Models Playbook 🧠
+# Thinking Models Playbook
 
-A Tony Stark-style AI decision engine that analyzes real-world problems through **7 structured thinking models** and **6 expert thinker lenses**.
+A practical decision engine that analyzes real-world problems through structured thinking models and returns an actionable decision brief.
 
-**Not a chatbot.** This is a thinking engine + planning engine + execution assistant.
+This is not a chatbot. It is a thinking engine, planning engine, and execution assistant.
 
 ## What It Does
 
-1. **Accept** a real-world problem or goal
-2. **Classify** the problem type automatically
-3. **Analyze** through 7 thinking models in sequence:
-   - 🔬 First Principles (Elon Musk lens)
-   - 🌐 Systems Thinking (Donella Meadows lens)
-   - 🔄 Inversion (Charlie Munger lens)
-   - 📊 Probabilistic Thinking (Daniel Kahneman lens)
-   - 🌊 Second-Order Effects (Nassim Taleb lens)
-   - 🛡️ Antifragility (Nassim Taleb lens)
-   - ⚡ Strategy Synthesis (Peter Senge lens)
-4. **Produce** a structured decision brief with actionable next steps
+1. Accepts a real-world problem or goal
+2. Classifies the problem type automatically
+3. Analyzes it through structured thinking models:
+   - First principles
+   - Systems thinking
+   - Inversion
+   - Probabilistic thinking
+   - Second-order thinking
+   - Antifragility
+   - Learning organization thinking
+   - Multidisciplinary mental models
+4. Produces a structured decision brief with:
+   - Problem breakdown
+   - Root cause hypotheses
+   - Strategy
+   - Next steps
+   - Risks
+   - Thinking-model insights
 
 ## Tech Stack
 
-- **Frontend:** Vite + Vanilla JS + CSS (glassmorphism dark mode)
-- **Backend:** Node.js + Express
-- **AI:** Google Gemini 2.0 Flash
-- **Deployment:** Vercel
+- Frontend: Vite + Vanilla JS + CSS
+- Backend: Node.js + Express
+- Engine: deterministic thinking-model analysis
+- Deployment: Vercel
 
 ## Quick Start
 
@@ -34,31 +41,43 @@ npm install
 # Install server deps
 cd server && npm install && cd ..
 
-# Create server/.env
-echo "GEMINI_API_KEY=your_key_here" > server/.env
+# Run both in two terminals
+npm run dev
+cd server && npm run dev
+```
 
-# Run both (2 terminals)
-npm run dev          # Frontend: http://localhost:5173
-cd server && npm run dev  # Backend: http://localhost:3001
+Frontend: http://localhost:5173
+Backend: http://localhost:3001
+
+## Environment
+
+No environment variable is required for the MVP. The app runs with the deterministic thinking engine by default.
+
+`GEMINI_API_KEY` may exist in `server/.env` for future LLM-backed experiments, but the current MVP does not require it.
+
+## Tests
+
+```bash
+npm test
+npm run build
 ```
 
 ## Project Structure
 
-```
-├── index.html          # Entry HTML
-├── src/                # Frontend
-│   ├── main.js         # App entry + router
-│   ├── config.js       # Stages & domains
-│   ├── components/     # Landing, InputForm, Processing, Results, Error
-│   ├── styles/         # Design system, components, animations
-│   └── utils/          # Router, API client, markdown renderer
-├── server/             # Backend
-│   ├── index.js        # Express server
-│   ├── routes/         # API endpoints
-│   ├── engine/         # Thinking pipeline
-│   ├── prompts/        # LLM prompt templates
-│   └── utils/          # Gemini API wrapper
-└── vercel.json         # Deployment config
+```text
+index.html              Entry HTML
+src/                    Frontend
+  main.js               App entry + router
+  config.js             Stages and domains
+  components/           Landing, InputForm, Processing, Results, Error
+  styles/               Design system and component styles
+  utils/                Router, API client, markdown renderer
+server/                 Backend
+  index.js              Express server
+  routes/analyze.js     Analyze endpoint
+  engine/pipeline.js    SSE pipeline
+  engine/thinkingEngine.js
+                        Deterministic thinking-model engine
 ```
 
 ## License

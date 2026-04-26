@@ -12,7 +12,15 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(cors());
-app.use(express.json({ limit: '10kb' }));
+app.use(express.json({ limit: '50kb' }));
+
+app.get('/api/health', (req, res) => {
+  res.json({
+    ok: true,
+    mode: 'deterministic',
+    hasGeminiKey: Boolean(process.env.GEMINI_API_KEY),
+  });
+});
 
 // Rate limiting (simple in-memory)
 const rateMap = new Map();
@@ -41,7 +49,7 @@ app.get('*', (req, res) => {
   res.sendFile(path.join(distPath, 'index.html'));
 });
 
-if (process.env.NODE_ENV !== 'production') {
+if (!['production', 'test'].includes(process.env.NODE_ENV)) {
   app.listen(PORT, () => {
     console.log(`🧠 Thinker server running on http://localhost:${PORT}`);
   });
