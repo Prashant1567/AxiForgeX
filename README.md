@@ -1,4 +1,4 @@
-# Thinking Models Playbook
+> Thinking Models Playbook
 
 A practical decision engine that analyzes real-world problems through structured thinking models and returns an actionable decision brief.
 
